@@ -1,0 +1,9 @@
+INDEX VERSION 1.4+C:\Users\varma\Desktop\Wipro_Day\SpringCore\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+1280221424.index
+2716305663.index
+389203613.index
+3579706601.index
+709829003.index
+813704095.index
+2805074068.index
+3826173540.index

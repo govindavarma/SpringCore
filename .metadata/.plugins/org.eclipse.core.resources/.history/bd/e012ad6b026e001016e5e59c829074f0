@@ -1,0 +1,30 @@
+package com.model;
+import java.time.LocalDate;
+import java.util.List;
+
+public class Doctor {
+	private String doctorId;
+	private List<LocalDate> availableDates;
+	public Doctor() {
+		
+	}
+	public Doctor(String doctorId, List<LocalDate> availableDates) {
+		this.doctorId=doctorId;
+		
+	}
+	public String getDoctorId() {
+		return doctorId;
+	}
+	public void setDoctorId(String doctorId) {
+		this.doctorId = doctorId;
+	}
+	public List<LocalDate> getAvailableDates() {
+		return availableDates;
+	}
+	public void setAvailableDates(List<LocalDate> availableDates) {
+		this.availableDates = availableDates;
+	}
+	
+	
+
+}

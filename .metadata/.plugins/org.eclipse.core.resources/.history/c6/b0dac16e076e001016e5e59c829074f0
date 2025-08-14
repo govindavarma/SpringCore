@@ -1,0 +1,32 @@
+package com.main;
+
+import com.model.Doctor;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+public class AppointmentService {
+    private Map<String, Doctor> doctorMap;
+
+    // Setter for injection
+    public void setDoctorMap(Map<String, Doctor> doctorMap) {
+        this.doctorMap = doctorMap;
+    }
+
+    public String book(String doctorId, String dateStr) {
+        Doctor doctor = doctorMap.get(doctorId);
+
+        if (doctor == null) {
+            return "Doctor not found";
+        }
+
+        LocalDate date = LocalDate.parse(dateStr);
+        List<LocalDate> availableDates = doctor.getAvailableDates();
+
+        if (availableDates.contains(date)) {
+            return "Appointment confirmed";
+        } else {
+            return "Doctor not available";
+        }
+    }
+}

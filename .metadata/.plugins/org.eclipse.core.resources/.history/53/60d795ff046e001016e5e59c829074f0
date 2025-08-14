@@ -1,0 +1,16 @@
+package com.main;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class main {
+    public static void main(final String[] args) {
+        ApplicationContext context = new ClassPathXmlApplicationContext("beans.xml");
+
+        AppointmentService service = (AppointmentService) context.getBean("appointmentService");
+
+        System.out.println(service.book("DOC101", "2025-04-10")); // should return confirmed
+        System.out.println(service.book("DOC101", "2025-04-11")); // should return not available
+        System.out.println(service.book("DOC999", "2025-04-10")); // doctor not found
+    }
+}

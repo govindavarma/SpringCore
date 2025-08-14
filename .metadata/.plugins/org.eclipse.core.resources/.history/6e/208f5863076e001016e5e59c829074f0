@@ -1,0 +1,21 @@
+package com.model;
+
+import java.time.LocalDate;
+
+public class Appointment {
+
+    private DoctorRepository doctorRepository;
+
+    public Appointment() {
+    }
+
+    public void setDoctorRepository(DoctorRepository doctorRepository) {
+        this.doctorRepository = doctorRepository;
+    }
+
+    public String book(String doctorId, String dateStr) {
+        LocalDate date = LocalDate.parse(dateStr);
+        boolean available = doctorRepository.isDoctorAvailable(doctorId, date);
+        return available ? "Appointment confirmed" : "Doctor not available";
+    }
+}

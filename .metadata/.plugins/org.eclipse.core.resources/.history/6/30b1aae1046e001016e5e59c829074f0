@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans 
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Define doctor beans -->
+    <bean id="doctor1" class="com.model.Doctor">
+        <constructor-arg value="DOC101"/>
+        <constructor-arg>
+            <list>
+                <value>2025-04-10</value>
+                <value>2025-04-12</value>
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <bean id="doctor2" class="com.model.Doctor">
+        <constructor-arg value="DOC102"/>
+        <constructor-arg>
+            <list>
+                <value>2025-04-11</value>
+                <value>2025-04-13</value>
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <!-- Define AppointmentService with doctor map -->
+    <bean id="appointmentService" class="com.main.AppointmentService">
+        <property name="doctorMap">
+            <map>
+                <entry key="DOC101" value-ref="doctor1"/>
+                <entry key="DOC102" value-ref="doctor2"/>
+            </map>
+        </property>
+    </bean>
+</beans>
